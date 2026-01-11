@@ -6,3 +6,4 @@ lexer.ml
 parser.mli 
 simc 
 print_ast
+*.s
