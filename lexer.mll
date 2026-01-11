@@ -41,5 +41,11 @@ rule lexer = parse
 | ','                     { COMMA }
 | ';'                     { SEMI }
 | [' ' '\t' '\n']         { lexer lexbuf }(* eat up whitespace *) 
+| "//"                    { comment lexbuf }
 | eof                     { raise End_of_file }
 | _                       { raise No_such_symbol }
+
+and comment = parse
+| '\n'           { lexer lexbuf }    (* 改行が来たらメインの lexer ルールに戻る *)
+| eof            { raise End_of_file }               (* ファイル末尾なら終了 *)
+| _              { comment lexbuf }
