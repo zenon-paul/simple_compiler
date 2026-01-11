@@ -1,5 +1,5 @@
 {
-	int a, b, m, n, r, test;
+	int a, b, m, n, r, test, dest;
 
         sprint ("You must give 2 integers.\n");
         // this is a pen
@@ -23,6 +23,10 @@
         sprint ("10 % 7 = ");
         test = 10 % 7;
         iprint (test);
+        sprint ("\n");
+        sprint ("2 % 5 = ");
+        dest = 2 ^ 5;
+        iprint (dest);
         sprint ("\n");
 }
 
