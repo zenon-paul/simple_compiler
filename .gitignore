@@ -1,0 +1,8 @@
+*.cmo
+*.cmi
+*.out
+parser.ml 
+lexer.ml 
+parser.mli 
+simc 
+print_ast
