@@ -198,12 +198,16 @@ and trans_exp ast nest env = match ast with
                                            ^ "\tmovq %rax, (%rsp)\n"
                   (* ^のコード *)
                   | CallFunc ("^", [left; IntExp n]) -> 
-                                           nCopyStr n
-                                             (trans_exp left nest env
+                                             (trans_exp (IntExp 1) nest env
                                            ^ trans_exp left nest env
                                            ^ "\tpopq %rax\n"
                                            ^ "\timulq (%rsp), %rax\n"
-                                           ^ "\tmovq %rax, (%rsp)\n")                  
+                                           ^ "\tmovq %rax, (%rsp)\n")
+                                           ^ (nCopyStr (n - 1)
+                                             (trans_exp left nest env
+                                           ^ "\tpopq %rax\n"
+                                           ^ "\timulq (%rsp), %rax\n"
+                                           ^ "\tmovq %rax, (%rsp)\n"))                  
                   (* /のコード *)
                   | CallFunc ("/", [left; right]) ->
                                              trans_exp left nest env

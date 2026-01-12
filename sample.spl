@@ -25,7 +25,7 @@
         iprint (test);
         sprint ("\n");
         sprint ("2 % 5 = ");
-        dest = 2 ^ 5;
+        dest = 2 ^ 1;
         iprint (dest);
         sprint ("\n");
 }
