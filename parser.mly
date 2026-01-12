@@ -31,14 +31,20 @@ ty   : INT { IntTyp }
      | ID	     { NameTyp $1 }
      ;
 
-decs : decs dec { $1@$2 }
-     |          { [] }
+decs : decs dec 
+     { 
+          let (d1, s1) = $1 in
+          let (d2, s2) = $2 in
+          (d1 @ d2, s1 @ s2)
+     }
+     |    { [], [] }
      ;
 
-dec  : ty ids SEMI   { List.map (fun x -> VarDec ($1,x)) $2 }
-     | TYPE ID ASSIGN ty SEMI { [TypeDec ($2,$4)] }
-     | ty ID LP fargs_opt RP block  { [FuncDec($2, $4, $1, $6)] }
-     | VOID ID LP fargs_opt RP block  { [FuncDec($2, $4, VoidTyp, $6)] }
+dec  : ty ids SEMI   { (List.map (fun x -> VarDec ($1,x)) $2, []) }
+     | ty ids ASSIGN expr SEMI  { (List.map (fun x -> (VarDec ($1, x))) $2, List.map (fun x -> (Assign (Var x, $4))) $2) }
+     | TYPE ID ASSIGN ty SEMI { ([TypeDec ($2,$4)], []) }
+     | ty ID LP fargs_opt RP block  { ([FuncDec($2, $4, $1, $6)], []) }
+     | VOID ID LP fargs_opt RP block  { ([FuncDec($2, $4, VoidTyp, $6)], []) }
      ; 
 
 ids  : ids COMMA ID    { $1@[$3] }
@@ -82,7 +88,11 @@ aargs : aargs COMMA expr  { $1@[$3] }
       | expr               { [$1] }
       ;
 
-block: LB decs stmts RB  { Block ($2, $3) }
+block: LB decs stmts RB  
+     { 
+          let (dec_list, stmt_list) = $2 in
+               Block (dec_list, stmt_list @ $3) 
+     }
      ;
 
 expr : NUM { IntExp $1  }

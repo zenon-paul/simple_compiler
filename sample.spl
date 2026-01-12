@@ -1,5 +1,7 @@
 {
+        int uest = 100;
 	int a, b, m, n, r, test, dest, pest, qest, rest;
+        int sest = 10;
 
         sprint ("You must give 2 integers.\n");
         // this is a pen
@@ -40,6 +42,11 @@
         iprint(qest);
         sprint("\nrest = ");
         iprint(rest);
+        sprint("\n");
+        sprint("sest = ");
+        iprint(sest);
+        sprint("\nuest = ");
+        iprint(uest);
         sprint("\n");
 }
 
