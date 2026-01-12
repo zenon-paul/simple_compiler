@@ -23,6 +23,7 @@ rule lexer = parse
 | id as text              { ID text }
 | '\"'[^'\"']*'\"' as str { STR str }
 | '='                     { ASSIGN }
+| "+="                    { PLUSASSG }
 | "=="                    { EQ }
 | "!="                    { NEQ }
 | '>'                     { GT }
