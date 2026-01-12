@@ -183,6 +183,15 @@ and trans_exp ast nest env = match ast with
                                            ^ trans_exp right nest env
                                            ^ "\tpopq %rax\n"
                                            ^ "\taddq %rax, (%rsp)\n"
+                  (* ++のコード *)
+                  | CallFunc ("++", [VarExp v]) ->
+                                             trans_exp (VarExp v) nest env
+                                           ^ trans_exp (IntExp 1) nest env
+                                           ^ "\tpopq %rax\n"
+                                           ^ "\taddq %rax, (%rsp)\n"
+                                           ^ trans_var v nest env
+                                           ^ "\tpopq (%rax)\n"
+                                           ^  trans_exp (VarExp v) nest env                          
                   (* -のコード *)
                   | CallFunc ("-", [left; right]) ->
                                              trans_exp left nest env
