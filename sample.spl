@@ -26,8 +26,8 @@
         test = 10 % 7;
         iprint (test);
         sprint ("\n");
-        sprint ("2 % 5 = ");
-        dest = 2 ^ 5;
+        sprint ("2 ^ 1 = ");
+        dest = 2 ^ 1;
         iprint (dest);
         sprint ("\n");
         sprint ("pest = 2 ;pest += 3; pest = ");
