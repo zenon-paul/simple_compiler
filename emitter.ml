@@ -205,6 +205,8 @@ and trans_exp ast nest env = match ast with
                                            ^ "\tpopq %rax\n"
                                            ^ "\timulq (%rsp), %rax\n"
                                            ^ "\tmovq %rax, (%rsp)\n"
+                  (* ^0のコード *)
+                  | CallFunc ("^", [left; IntExp 0]) -> trans_exp (IntExp 1) nest env
                   (* ^のコード *)
                   | CallFunc ("^", [left; IntExp n]) -> 
                                              (trans_exp (IntExp 1) nest env
