@@ -61,6 +61,7 @@ fargs: fargs COMMA ty ID     { $1@[($3,$4)] }
 
 stmts: stmts stmt  { $1@[$2] }
      | stmt        { [$1] }
+     | DO stmt WHILE LP cond RP SEMI { [$2]@[While ($5, $2)] }
      ;
 
 stmt : ID ASSIGN expr SEMI    { Assign (Var $1, $3) }
@@ -70,7 +71,6 @@ stmt : ID ASSIGN expr SEMI    { Assign (Var $1, $3) }
      | IF LP cond RP stmt ELSE stmt 
                               { If ($3, $5, Some $7) }
      | WHILE LP cond RP stmt  { While ($3, $5) }
-     | DO stmt WHILE LP cond RP  { Do ($5, $2) }
      | SPRINT LP STR RP SEMI  { CallProc ("sprint", [StrExp $3]) }
      | IPRINT LP expr RP SEMI { CallProc ("iprint", [$3]) }
      | SCAN LP ID RP SEMI  { CallProc ("scan", [VarExp (Var $3)]) }
