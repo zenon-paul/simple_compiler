@@ -22,6 +22,7 @@ rule lexer = parse
 | "return"                { RETURN }
 | "type"                  { TYPE }
 | "void"                  { VOID }
+| "break"                 { BREAK }
 | id as text              { ID text }
 | '\"'[^'\"']*'\"' as str { STR str }
 | '='                     { ASSIGN }

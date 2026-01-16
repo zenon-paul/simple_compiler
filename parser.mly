@@ -9,7 +9,7 @@ open Ast
 %token <int> NUM
 %token <string> STR ID
 %token INT IF WHILE DO FOR SPRINT IPRINT SCAN EQ NEQ GT LT GE LE ELSE RETURN NEW
-%token PLUS POSTINC MINUS TIMES POW DIV MOD PLUSASSIGN LB RB LS RS LP RP ASSIGN SEMI DOTS COMMA TYPE VOID
+%token PLUS POSTINC MINUS TIMES POW DIV MOD PLUSASSIGN LB RB LS RS LP RP ASSIGN SEMI DOTS COMMA TYPE VOID BREAK
 %type <Ast.stmt> prog
 
 
@@ -76,6 +76,7 @@ stmt : ID ASSIGN expr SEMI    { Assign (Var $1, $3) }
           [While (CallFunc ("!=", [VarExp (Var $3); $7]), Block ([], [$9]@[Assign (Var $3, CallFunc ("+", [VarExp (Var $3); IntExp 1]))]))]) }
      | SPRINT LP STR RP SEMI  { CallProc ("sprint", [StrExp $3]) }
      | IPRINT LP expr RP SEMI { CallProc ("iprint", [$3]) }
+     | BREAK SEMI  { CallProc ("break", []) }
      | SCAN LP ID RP SEMI  { CallProc ("scan", [VarExp (Var $3)]) }
      | NEW LP ID RP SEMI   { CallProc ("new", [ VarExp (Var $3)]) }
      | ID LP aargs_opt RP SEMI  { CallProc ($1, $3) }

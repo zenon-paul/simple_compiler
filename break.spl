@@ -1,0 +1,21 @@
+{
+    int i, j;
+    int n = 5;
+    int m = 6;
+    for (i = 1..10) {
+        for (j = 1..10) {
+            if (i == 5) {
+                if (j == 3) {
+                    break;
+                }
+            }
+            sprint("|i=,");
+            iprint(i);
+            sprint(", j=");
+            iprint(j);
+            sprint("| ");
+        }
+        sprint("\n");
+    }
+    sprint("end\n");
+}

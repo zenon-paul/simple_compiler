@@ -6,6 +6,11 @@ open Semant
 
 let label = ref 0
 let incLabel() = (label := !label+1; !label)
+let loop_labelID_stack = ref []
+let rec print_list l =
+  match l with
+  | [] -> (Printf.printf ":end\n" ; "")
+  | x :: l' -> (Printf.printf "%d " x; print_list l'; "")
 
 (* str を n 回コピーする *)
 let rec nCopyStr n str =
@@ -83,6 +88,11 @@ and trans_stmt ast nest tenv env =
                             ^ sprintf "\tleaq L%d(%%rip), %%rdi\n" l 
                             ^  "\tmovq $0, %rax\n"     
                             ^ "\tcallq printf\n"))
+                   (* breakのコード *)
+                   | CallProc ("break", _) ->
+                                (match !loop_labelID_stack with
+                                  | [] -> ""
+                                  | x :: l' -> sprintf "\tjmp L%d\n" x)
                    (* scanのコード *)
                    | CallProc ("scan", [VarExp v]) ->
                                (trans_var v nest env
@@ -146,11 +156,16 @@ and trans_stmt ast nest tenv env =
                   (* while文のコード *)
                   | While (e,s) -> let (condCode, l1) = trans_cond e nest env in
                                      let l2 = incLabel() in
-                                         sprintf "L%d:\n" l2 
+                                      (match !loop_labelID_stack with
+                                          | [] -> ""
+                                          | x :: l' -> (loop_labelID_stack := l'; ""))
+                                       ^ sprintf "L%d:\n" l2 
                                        ^ condCode
                                        ^ trans_stmt s nest tenv env
                                        ^ sprintf "\tjmp L%d\n" l2
                                        ^ sprintf "L%d:\n" l1
+                                       ^ (loop_labelID_stack := l1 :: !loop_labelID_stack;
+                                          "")
                   (* 空文 *)
                   | NilStmt -> ""
 (* 参照アドレスの処理 *)
