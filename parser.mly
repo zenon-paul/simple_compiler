@@ -8,8 +8,8 @@ open Ast
 /* File parser.mly */
 %token <int> NUM
 %token <string> STR ID
-%token INT IF WHILE DO SPRINT IPRINT SCAN EQ NEQ GT LT GE LE ELSE RETURN NEW
-%token PLUS POSTINC MINUS TIMES POW DIV MOD PLUSASSIGN LB RB LS RS LP RP ASSIGN SEMI COMMA TYPE VOID
+%token INT IF WHILE DO FOR SPRINT IPRINT SCAN EQ NEQ GT LT GE LE ELSE RETURN NEW
+%token PLUS POSTINC MINUS TIMES POW DIV MOD PLUSASSIGN LB RB LS RS LP RP ASSIGN SEMI DOTS COMMA TYPE VOID
 %type <Ast.stmt> prog
 
 
@@ -61,7 +61,6 @@ fargs: fargs COMMA ty ID     { $1@[($3,$4)] }
 
 stmts: stmts stmt  { $1@[$2] }
      | stmt        { [$1] }
-     | DO stmt WHILE LP cond RP SEMI { [$2]@[While ($5, $2)] }
      ;
 
 stmt : ID ASSIGN expr SEMI    { Assign (Var $1, $3) }
@@ -71,6 +70,10 @@ stmt : ID ASSIGN expr SEMI    { Assign (Var $1, $3) }
      | IF LP cond RP stmt ELSE stmt 
                               { If ($3, $5, Some $7) }
      | WHILE LP cond RP stmt  { While ($3, $5) }
+     | DO stmt WHILE LP cond RP SEMI { Block([], [$2]@[While ($5, $2)]) }
+     | FOR LP ID ASSIGN expr DOTS expr RP stmt { Block([], 
+          [Assign (Var $3, $5)]@
+          [While (CallFunc ("!=", [VarExp (Var $3); $7]), Block ([], [$9]@[Assign (Var $3, CallFunc ("+", [VarExp (Var $3); IntExp 1]))]))]) }
      | SPRINT LP STR RP SEMI  { CallProc ("sprint", [StrExp $3]) }
      | IPRINT LP expr RP SEMI { CallProc ("iprint", [$3]) }
      | SCAN LP ID RP SEMI  { CallProc ("scan", [VarExp (Var $3)]) }

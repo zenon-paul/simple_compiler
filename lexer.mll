@@ -14,6 +14,7 @@ rule lexer = parse
 | "else"                  { ELSE }
 | "while"                 { WHILE }
 | "do"                    { DO }
+| "for"                   { FOR }
 | "scan"                  { SCAN }
 | "sprint"                { SPRINT }
 | "iprint"                { IPRINT }
@@ -46,6 +47,7 @@ rule lexer = parse
 | ')'                     { RP  }
 | ','                     { COMMA }
 | ';'                     { SEMI }
+| ".."                    { DOTS }
 | [' ' '\t']         { lexer lexbuf }(* eat up whitespace *) 
 | '\n'                    { (incr line_count; lexer lexbuf) }
 | "//"                    { comment lexbuf }
