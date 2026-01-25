@@ -3,13 +3,21 @@
     int j;
     int n = 5;
     int rlt = 1;
+
+    sprint("Back End:\n(6)\ndo{...}while(i < n)\n");
     do {
+        sprint("i = ");
         iprint(i);
+        sprint(" ");
+        sprint("n = ");
+        iprint(n);
         sprint("\n");
         i += 1;
     } while (i < n);
-    sprint("end\n");
+    sprint("end\n\n(7)\nfor(j = 1 .. 10) {rlt = rlt * 2;}\n");
     for(j = 1 .. 10)
         rlt = rlt * 2;
+    sprint("rlt = ");
     iprint(rlt);
+    sprint("\n");
 }
