@@ -139,6 +139,6 @@ rule lexer = parse
                             raise No_such_symbol }
 
 and comment = parse
-| '\n'           { (incr line_count; lexer lexbuf) }    (* 改行が来たらメインの lexer ルールに戻る *)
-| eof            { raise End_of_file }               (* ファイル末尾なら終了 *)
+| '\n'           { (incr line_count; lexer lexbuf) }    
+| eof            { raise End_of_file }               
 | _              { comment lexbuf }

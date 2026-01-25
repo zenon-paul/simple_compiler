@@ -1,5 +1,6 @@
 {
     int i = 5;
+    int k = -4;
     int j;
     int n = 5;
     int rlt = 1;
@@ -14,6 +15,16 @@
         sprint("\n");
         i += 1;
     } while (i < n);
+    sprint("end\ndo{...}while(k < n)\n");
+    do {
+        sprint("k = ");
+        iprint(k);
+        sprint(" ");
+        sprint("n = ");
+        iprint(n);
+        sprint("\n");
+        k += 1;
+    } while (k < n);
     sprint("end\n\n(7)\nfor(j = 1 .. 10) {rlt = rlt * 2;}\n");
     for(j = 1 .. 10)
         rlt = rlt * 2;
