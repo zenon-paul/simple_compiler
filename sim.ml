@@ -15,7 +15,9 @@ let main () =
              let _ = Unix.system "gcc tmp.s" in () ;;                
 
 let _ = try main () with 
-         Parsing.Parse_error -> Printf.printf "line : %d syntax error before \"%s\".\n" !Lexer.line_count !Lexer.last_lexeme
+         Parsing.Parse_error -> Printf.printf "line : %d syntax error before \"%s\".\n" 
+                                                                      !Lexer.line_count 
+                                                                      !Lexer.last_lexeme
        | Table.No_such_symbol x -> print_string ("no such symbol: \""^x^"\"\n")
        | Semant.TypeErr s -> print_string (s^"\n")
        | Semant.Err s -> print_string (s^"\n")
